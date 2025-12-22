@@ -30,6 +30,12 @@
             android:name=".MainActivity"
             android:exported="false" />
 
+        <!-- 添加日记页 -->
+        <activity
+            android:name=".AddActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"/>
+
     </application>
 
 </manifest>
