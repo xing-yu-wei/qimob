@@ -18,13 +18,31 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorPrimary"
-            app:title="我的心情日记"
-            app:titleTextColor="@android:color/white" />
+            android:background="?attr/colorPrimary">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="我的心情日记"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <!-- 👉 搜索入口图标 -->
+            <ImageView
+                android:id="@+id/btn_to_search"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:padding="12dp"
+                android:src="@android:drawable/ic_menu_search"
+                app:tint="@android:color/white"
+                android:contentDescription="搜索" />
+
+        </androidx.appcompat.widget.Toolbar>
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <!-- 中间是日记列表 -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
         android:layout_width="match_parent"
@@ -32,7 +50,6 @@
         android:padding="8dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
-    <!-- 暂无数据提示 -->
     <TextView
         android:id="@+id/tv_empty"
         android:layout_width="wrap_content"
@@ -43,7 +60,6 @@
         android:textColor="#999999"
         android:textSize="16sp" />
 
-    <!-- 👇 关键就是这个按钮，id 必须是 fab_add -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab_add"
         android:layout_width="wrap_content"

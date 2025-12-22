@@ -3,6 +3,7 @@ package com.weixingyu.a202305100208.qimob
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -21,16 +22,16 @@ class MainActivity : AppCompatActivity() {
         val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
         tvEmpty = findViewById(R.id.tv_empty)
         val fabAdd = findViewById<FloatingActionButton>(R.id.fab_add)
+        // 1. 找到搜索按钮
+        val btnSearch = findViewById<ImageView>(R.id.btn_to_search)
 
         recyclerView.layoutManager = LinearLayoutManager(this)
-
         adapter = DiaryAdapter()
         recyclerView.adapter = adapter
 
-        // 👇👇👇 新增：点击列表项的跳转逻辑 👇👇👇
+        // 点击列表项 -> 详情页
         adapter.onItemClick = { diary ->
             val intent = Intent(this, DetailActivity::class.java)
-            // 把这篇日记的所有信息都传过去
             intent.putExtra("id", diary.id)
             intent.putExtra("title", diary.title)
             intent.putExtra("content", diary.content)
@@ -38,10 +39,16 @@ class MainActivity : AppCompatActivity() {
             intent.putExtra("mood", diary.mood)
             startActivity(intent)
         }
-        // 👆👆👆 新增结束 👆👆👆
 
+        // 点击加号 -> 添加页
         fabAdd.setOnClickListener {
             val intent = Intent(this, AddActivity::class.java)
+            startActivity(intent)
+        }
+
+        // 2. 👇 点击搜索图标 -> 跳转到搜索页
+        btnSearch.setOnClickListener {
+            val intent = Intent(this, SearchActivity::class.java)
             startActivity(intent)
         }
     }
