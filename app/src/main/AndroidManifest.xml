@@ -7,19 +7,29 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
+        android:label="心情日记"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Qimob">
+        android:theme="@style/Theme.Qimob"
+        tools:targetApi="31">
+
+        <!-- 1. 启动页 (SplashActivity) -->
+        <!-- exported="true" 且包含 intent-filter，表示它是入口 -->
         <activity
-            android:name=".MainActivity"
+            android:name=".SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- 2. 主页 (MainActivity) -->
+        <!-- 只是一个普通页面，所以 exported="false"，去掉 intent-filter -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
